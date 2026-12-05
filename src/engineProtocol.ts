@@ -172,7 +172,9 @@ export interface HandleStatsResponse {
 /**
  * Edit and Continue: applies the saved edits of the program's C# sources to the program, without restarting (launched,
  * not attached; a Debug build). The engine has its helper (`encdelta`, run with the Roslyn of the installed .NET SDK 9+)
- * build the change against the sources as they were when debugging started, applies it with `ApplyChanges`, and moves
+ * build the change against the sources as they were when debugging started (when the helper cannot be used, the engine
+ * builds the change itself for `int` / `bool` / `string`, `if` / `while` / `for` and calls to methods the program already
+ * references), applies it with `ApplyChanges`, and moves
  * breakpoints to the new code. Changed methods run the new code from their next call; a method that is running moves
  * to the new code at its next statement unless that statement's line was changed. A running program is paused for the
  * moment it takes. Also sends `netdbg.changesApplied`, `output` and, when applied, `invalidated`.

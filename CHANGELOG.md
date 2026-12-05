@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Engine: bundle [netdbg 0.9.2](https://github.com/takahino/netdbg/releases/tag/v0.9.2) (`46be595`).
+  Decompiling an assembly without a PDB restores more C# (`async` / `await`, records, `init`, `with`, top-level
+  statements, expression-tree lambdas, local functions, `fixed` and pointers, switch expressions, `?.` chains), the
+  result builds against the original references, and fixes decompiled C# that changed meaning (base calls, variables
+  captured inside loops, `break` in nested loops or a `switch`, merged `?.` and `??`). When the Edit and Continue helper
+  cannot be used, the engine builds the change itself (`int` / `bool` / `string`, `if` / `while` / `for`, calls to
+  methods already referenced).
+- `scripts/fetch-engine-release.ps1` reads the single release zip of netdbg 0.9.2 and later (`netdbg-<version>-win.zip`).
+
 ## 2.0.1
 
 - The repository is now [takahino/vscode-netdbg](https://github.com/takahino/vscode-netdbg). The illustrated guide is at

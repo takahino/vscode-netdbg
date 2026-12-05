@@ -15,7 +15,7 @@ jobs:
     runs-on: windows-latest
     env:
       # netdbg リリースの元コミット（engine-release.version と揃える）
-      ENGINE_REF: db16f8c026510cc959b9908abe80e94c6ac55a64
+      ENGINE_REF: 46be595386981a6fa455ea741ee332c867f5b16e
     steps:
       - uses: actions/checkout@v4
 
