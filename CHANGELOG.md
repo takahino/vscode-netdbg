@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.0.2
 
 - Engine: bundle [netdbg 0.9.2](https://github.com/takahino/netdbg/releases/tag/v0.9.2) (`46be595`).
   Decompiling an assembly without a PDB restores more C# (`async` / `await`, records, `init`, `with`, top-level
